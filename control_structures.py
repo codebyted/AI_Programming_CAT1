@@ -1,6 +1,11 @@
-num = int(input("Enter a number: "))
+try:
+    num = int(input("Enter a number: "))
+except ValueError:
+    num = None
 
-if num < 0:
+if num is None:
+    print("Invalid input – please enter a whole number.")
+elif num < 0:
     print("Invalid input – negative numbers not allowed.")
 elif num % 2 == 0:
     print("Even number")

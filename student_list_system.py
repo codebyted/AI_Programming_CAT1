@@ -1,5 +1,5 @@
 def save_to_file(students):
-    with open("students.txt", "w") as file:
+    with open("students.txt", "w", encoding="utf-8") as file:
         for s in students:
             file.write(f"Name: {s['name']}, ID: {s['student_id']}, Favorite AI Tool: {s['favorite_AI_tool']}\n")
 
@@ -9,6 +9,9 @@ while True:
     name = input("Enter student name (or 'done' to finish): ")
     if name.lower() == 'done':
         break
+    if not name.strip():
+        print("Name cannot be empty.")
+        continue
     student_id = input("Enter student ID: ")
     favorite_AI_tool = input("Enter favorite AI tool: ")
 
