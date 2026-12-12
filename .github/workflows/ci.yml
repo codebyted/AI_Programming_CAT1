@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  run-tasks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install ruff
+      - run: ruff check --select E9,F63,F7,F82 --exclude "*.ipynb" .
+      # Run every task, feeding sample answers to the ones that ask for input
+      - run: python variables_and_data_types.py
+      - run: python lists_and_loops.py
+      - run: python functions_task.py
+      - run: printf '7\n' | python control_structures.py
+      - run: printf 'seven\n' | python control_structures.py
+      - run: printf 'Ann\nS001\nChatGPT\ndone\n' | python student_list_system.py
